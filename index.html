@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Ledger — Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Courier+Prime:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- HEADER -->
+      <header class="header">
+        <div>
+          <p class="tag">PERSONAL FINANCE JOURNAL</p>
+          <h1 class="title">The Ledger</h1>
+        </div>
+        <button id="toggleFormBtn" class="btn btn-primary">+ NEW ENTRY</button>
+      </header>
+
+      <!-- ADD EXPENSE FORM (pure HTML/CSS/JS) -->
+      <form id="expenseForm" class="card form-grid hidden">
+        <div>
+          <label>DESCRIPTION</label>
+          <input
+            type="text"
+            id="titleInput"
+            placeholder="e.g. Coffee with friend"
+            required
+          />
+        </div>
+        <div>
+          <label>AMOUNT (₹)</label>
+          <input type="number" id="amountInput" placeholder="0" required />
+        </div>
+        <div>
+          <label>CATEGORY</label>
+          <select id="categoryInput">
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Entertainment</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label>DATE</label>
+          <input type="date" id="dateInput" required />
+        </div>
+        <button type="submit" class="btn btn-save">SAVE</button>
+      </form>
+
+      <!-- REACT MOUNTS HERE: Insights (Summary cards + Category chart) -->
+      <div id="insights-root"></div>
+
+      <!-- FILTERS (pure JS) -->
+      <div class="filters">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search entries..." />
+        </div>
+        <div id="categoryFilters" class="cat-filters"></div>
+      </div>
+
+      <!-- EXPENSE LIST (pure JS renders rows here) -->
+      <div class="card list-card">
+        <div class="list-header">
+          <span>DESCRIPTION</span>
+          <span>CATEGORY</span>
+          <span>DATE</span>
+          <span class="right">AMOUNT</span>
+          <span></span>
+        </div>
+        <div id="expenseList"></div>
+      </div>
+
+      <p class="footer-note">— end of ledger —</p>
+    </div>
+
+    <!-- Vanilla JS: handles all data, form, filtering, list rendering, localStorage -->
+    <script src="app.js"></script>
+
+    <!-- React CDN: only for the small Insights panel -->
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel" src="insights.jsx"></script>
+  </body>
+</html>
